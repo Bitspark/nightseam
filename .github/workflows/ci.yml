@@ -93,8 +93,10 @@ jobs:
   # fails when the live ruleset has drifted from it — a required check
   # removed by a click, a bypass added by hand — so that the drift fails the
   # next pull request rather than the release that finds a gate missing.
-  # Reading a ruleset needs no permission beyond the default token's.
+  # The merge settings it compares are shown only to a token that may write.
   protection:
+    permissions: # GitHub shows the merge settings only to a token that may write
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
